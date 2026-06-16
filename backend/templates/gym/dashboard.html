@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css"><title>User Profile Telemetry | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] text-white">
+    <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between border-b border-white/5"><a href="index.html" class="text-2xl font-black">VI<span class="text-neonGreen">GOR</span></a><a href="index.html" class="text-xs font-bold bg-white/5 px-3 py-1.5 rounded">← BACK HOME</a></nav>
+    <main class="max-w-7xl mx-auto px-4 py-16 grid lg:grid-cols-4 gap-8">
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6 text-center space-y-6">
+            <div class="w-28 h-28 mx-auto rounded-2xl border-2 border-neonGreen overflow-hidden"><img id="dash-avatar" src="" class="w-full h-full object-cover"></div>
+            <div><h3 class="text-2xl font-black" id="dash-username">Guest Athlete</h3><span id="dash-tier-badge" class="bg-white/5 text-gray-400 font-mono text-xs px-3 py-1 rounded-full inline-block border border-white/10">Tier 01: Core Link</span></div>
+            <div class="border-t border-white/5 pt-4 text-left space-y-2 font-mono text-xs text-gray-400">
+                <div class="flex justify-between"><span>BMI Record:</span><span class="text-white font-bold" id="dash-bmi-val">--.-</span></div>
+                <div class="flex justify-between"><span>Water Metric:</span><span class="text-neonBlue font-bold" id="dash-water-val">0.0 L</span></div>
+                <div class="flex justify-between"><span>Macro Targets:</span><span class="text-neonGreen font-bold" id="dash-calories-val">2,100 kcal</span></div>
+            </div>
+            <button onclick="clearSystemSession()" class="w-full bg-red-500/10 text-red-400 border border-red-500/20 py-2 rounded-xl text-xs font-mono font-bold"><i class="fas fa-sign-out-alt"></i> Reset Storage cache</button>
+        </div>
+        <div class="lg:col-span-3 space-y-6">
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6"><h4 class="text-xs font-mono text-gray-400 uppercase tracking-widest mb-4">7-Day Caloric Burn Metrics</h4><div class="h-44 relative"><canvas id="dashboard-calories-chart"></canvas></div></div>
+                <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6"><h4 class="text-xs font-mono text-gray-400 uppercase tracking-widest mb-4">Weekly Hydration Data Integration</h4><div class="h-44 relative"><canvas id="dashboard-water-chart"></canvas></div></div>
+            </div>
+            <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6"><h4 class="font-bold text-sm mb-4"><i class="fas fa-microchip text-neonGreen mr-2"></i> Synchronized Active Plans</h4><div id="dash-saved-plans-container" class="text-sm py-6 text-gray-500 bg-black/20 rounded-2xl border border-dashed border-white/10 text-center">No program configurations mapped.</div></div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"><title>Workout Protocol Configurator | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] text-white">
+    <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between border-b border-white/5">
+        <a href="index.html" class="text-2xl font-black">VI<span class="text-neonGreen">GOR</span></a>
+        <div class="flex gap-4 text-sm font-semibold"><a href="index.html">Home</a><a href="bmi.html">BMI</a><a href="workout-planner.html" class="text-neonGreen">Workouts</a><a href="nutrition.html">Diet</a></div>
+    </nav>
+    <main class="max-w-5xl mx-auto px-4 py-16">
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl p-8 mb-8 grid md:grid-cols-3 gap-6 items-end">
+            <div>
+                <label class="block text-xs font-mono uppercase text-gray-400 mb-2">Objective Vector</label>
+                <select id="workout-goal" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white"><option value="hypertrophy">Myofibrillar Hypertrophy</option><option value="strength">Absolute Strength Threshold</option><option value="endurance">Mitochondrial Capacity</option></select>
+            </div>
+            <div>
+                <label class="block text-xs font-mono uppercase text-gray-400 mb-2">Experience Layer</label>
+                <select id="workout-experience" class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white"><option value="beginner">Novice Profile</option><option value="intermediate">Intermediate Conditioning</option><option value="advanced">Advanced Specialist Tier</option></select>
+            </div>
+            <button onclick="generateWorkoutMatrix()" class="bg-neonGreen text-black font-extrabold h-12 rounded-xl">Generate Custom Matrix</button>
+        </div>
+        <div id="workout-output" class="hidden space-y-4">
+            <div class="flex justify-between items-center bg-white/5 p-4 rounded-xl border border-white/10"><span class="text-sm font-bold text-neonGreen"><i class="fas fa-microchip mr-2"></i> Custom Program Map Instantiated</span><button onclick="savePlanToDashboard()" class="text-xs bg-white/10 text-white px-3 py-1.5 rounded font-mono font-bold"><i class="fas fa-save mr-1"></i> Save to Cloud Profile</button></div>
+            <div id="workout-cards-container" class="grid md:grid-cols-2 gap-4"></div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

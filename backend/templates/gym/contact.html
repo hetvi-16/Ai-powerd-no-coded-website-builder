@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"><title>Support Control Desk | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] text-white">
+    <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between border-b border-white/5"><a href="index.html" class="text-2xl font-black">VI<span class="text-neonGreen">GOR</span></a></nav>
+    <main class="max-w-3xl mx-auto px-4 py-16">
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl p-8 shadow-xl">
+            <h4 class="font-bold text-xl mb-4">Transmit System Log Thread</h4>
+            <form onsubmit="event.preventDefault(); alert('Message successfully broadcasted.'); this.reset();" class="space-y-4">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div><label class="block text-xs font-mono text-gray-400 mb-1">Sender Label</label><input type="text" required class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white"></div>
+                    <div><label class="block text-xs font-mono text-gray-400 mb-1">Return Email Link</label><input type="email" required class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white"></div>
+                </div>
+                <div><label class="block text-xs font-mono text-gray-400 mb-1">Payload Message Text</label><textarea rows="4" required class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white"></textarea></div>
+                <button type="submit" class="bg-neonGreen text-black font-extrabold px-6 py-2.5 rounded-xl text-sm">Dispatch Transmission Packet</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <title>Support Dispatch Desk | Royal Hotels</title>
+  </head>
+  <body class="bg-slate-100 flex items-center justify-center min-h-screen">
+    <main class="w-full max-w-[540px] p-4">
+      <div class="bg-white p-6 rounded-xl shadow border">
+        <h3 class="text-xl font-bold mb-1">Open Priority Ticket</h3>
+        <p class="text-xs text-gray-400 mb-4">Your connection parameters route straight to support engineers.</p>
+        <form onsubmit="event.preventDefault(); alert('Packet safely parsed.'); this.reset();" class="space-y-3">
+          <div><label class="block text-xs font-bold mb-1">Your Email</label><input type="email" class="form-input-royal" placeholder="name@domain.com" required /></div>
+          <div><label class="block text-xs font-bold mb-1">Issue Log Summary</label><textarea class="form-input-royal" rows="4" placeholder="Draft your operational or cargo delay feedback logs here..." required></textarea></div>
+          <button class="w-full text-white font-bold py-2.5 rounded text-sm" style="background-color:#c49c74;" type="submit">Dispatch Transmission</button>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

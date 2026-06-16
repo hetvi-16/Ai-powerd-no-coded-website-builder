@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Browse Infinite Collection – InkVerse Books</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="preloader"><div class="preloader-logo"></div></div>
+
+  <nav class="navbar navbar-expand-lg navbar-dark custom-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Ink<span>Verse</span> Books</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-4 me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="books.html">Books</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="reviews.html">Reviews</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <a href="wishlist.html" class="text-light position-relative"><i class="bi bi-heart fs-5"></i></a>
+          <a href="cart.html" class="text-light position-relative">
+            <i class="bi bi-bag fs-5"></i>
+            <span class="badge bg-danger rounded-pill js-cart-badge badge-cart">0</span>
+          </a>
+          <button type="button" class="theme-toggle js-theme-toggle d-none d-md-inline-flex">
+            <i class="bi bi-moon-stars"></i><span>Theme</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-5 mt-4">
+    <section class="section-padding pb-3">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+          <div>
+            <h1 class="h3 mb-1 fw-bold">All Curated Collections</h1>
+            <p class="text-muted small mb-0">Filter and cross-examine deep academic libraries, design documentation, and top fiction charts.</p>
+          </div>
+          <form class="d-flex flex-wrap gap-2 align-items-center">
+            <input type="text" class="form-control form-control-sm js-book-search" placeholder="Search title or author..." style="min-width: 200px;">
+            <select class="form-select form-select-sm js-filter-category" style="min-width: 140px;"></select>
+            <select class="form-select form-select-sm js-filter-author" style="min-width: 140px;"></select>
+            <select class="form-select form-select-sm js-sort-select" style="min-width: 140px;">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Rating: High to Low</option>
+            </select>
+          </form>
+        </div>
+        
+        <div class="row js-books-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="quickViewModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content"><div class="modal-body"></div></div>
+    </div>
+  </div>
+
+  <div class="chatbot-container">
+    <div class="chatbot-panel js-chatbot-panel d-flex">
+      <div class="chatbot-header">
+        <div><div class="fw-semibold">Reading Guide</div><small class="text-muted">AI‑powered suggestions</small></div>
+        <button class="btn btn-sm btn-outline-secondary rounded-pill js-chatbot-toggle"><i class="bi bi-chevron-down"></i></button>
+      </div>
+      <div class="chatbot-body js-chatbot-body"></div>
+      <form class="chatbot-footer d-flex gap-2 js-chatbot-form">
+        <input type="text" class="form-control form-control-sm js-chatbot-input" placeholder="Ask for a recommendation...">
+        <button class="btn btn-primary btn-sm rounded-pill" type="submit"><i class="bi bi-arrow-up"></i></button>
+      </form>
+    </div>
+    <button class="chatbot-toggle js-chatbot-toggle"><i class="bi bi-chat-dots fs-4"></i></button>
+  </div>
+
+  <footer class="pt-5 pb-3 mt-4">
+    <div class="container text-center"><small class="text-muted">© 2026 InkVerse Books. Infinite Library Module Online.</small></div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+  
+  <script>
+    // Overriding the local script data layer with 12 clean, deep, exciting book collection units!
+    if (typeof BOOKS !== 'undefined') {
+      BOOKS.length = 0; // Wipe baseline stack clear
+      BOOKS.push(
+        { id: 1, title: "The Midnight Library", author: "Matt Haig", price: 12.99, rating: 4.6, category: "Fiction", tag: "Best Seller", cover: "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg", description: "A novel exploring infinite possibilities, unlived paths, and life values." },
+        { id: 2, title: "Atomic Habits", author: "James Clear", price: 14.50, rating: 4.9, category: "Self-Help", tag: "Trending", cover: "https://images.pexels.com/photos/415071/pexels-photo-415071.jpeg", description: "A system roadmap emphasizing minor daily compound habits changes." },
+        { id: 3, title: "Clean Code", author: "Robert C. Martin", price: 26.00, rating: 4.8, category: "Technology", tag: "Editor's Pick", cover: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg", description: "Foundational rules for writing elegant, clean object architectures." },
+        { id: 4, title: "Deep Work", author: "Cal Newport", price: 18.75, rating: 4.7, category: "Business", tag: "New Arrival", cover: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg", description: "Rules for cognitive focus in distracting modern digital landscapes." },
+        { id: 5, title: "Sapiens", author: "Yuval Noah Harari", price: 19.99, rating: 4.8, category: "Non-Fiction", tag: "Best Seller", cover: "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg", description: "A historic timeline detailing the evolution of human networks." },
+        { id: 6, title: "Don't Make Me Think", author: "Steve Krug", price: 22.40, rating: 4.9, category: "Technology", tag: "Essential", cover: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg", description: "A common sense reference guide to web UI design usability frameworks." },
+        { id: 7, title: "The Lean Startup", author: "Eric Ries", price: 16.99, rating: 4.5, category: "Business", tag: "Trending", cover: "https://images.pexels.com/photos/415071/pexels-photo-415071.jpeg", description: "How continuous deployment loops test minimum viable project hypotheses." },
+        { id: 8, title: "Pragmatic Programmer", author: "Andy Hunt", price: 29.99, rating: 4.9, category: "Technology", tag: "Classic", cover: "https://images.pexels.com/photos/590493/pexels-photo-590493.jpeg", description: "Practical tools for debugging code structures and managing development risks." },
+        { id: 9, title: "Dune", author: "Frank Herbert", price: 11.20, rating: 4.7, category: "Fiction", tag: "Classic Sci-Fi", cover: "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg", description: "A complex sci-fi narrative spanning environmental systems and politics." },
+        { id: 10, title: "The Psychology of Money", author: "Morgan Housel", price: 15.30, rating: 4.8, category: "Business", tag: "Best Seller", cover: "https://images.pexels.com/photos/415071/pexels-photo-415071.jpeg", description: "Exploring psychological bias, metrics, and behavioral choices in commerce." },
+        { id: 11, title: "Zero to One", author: "Peter Thiel", price: 17.00, rating: 4.6, category: "Business", tag: "Trending", cover: "https://images.pexels.com/photos/415071/pexels-photo-415071.jpeg", description: "Notes on startup generation, monopoly architecture, and building future ideas." },
+        { id: 12, title: "Brief Answers to Big Questions", author: "Stephen Hawking", price: 13.99, rating: 4.9, category: "Science", tag: "Editor's Pick", cover: "https://images.pexels.com/photos/46274/pexels-photo-46274.jpeg", description: "Reflections on cosmic models, computer logic systems, and spatial mechanics." }
+      );
+      // Re-trigger structural initiation engine
+      initBooksPage();
+    }
+  </script>
+</body>
+</html>

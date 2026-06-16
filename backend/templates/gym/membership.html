@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"><title>Membership Plans | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] text-white">
+    <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between border-b border-white/5">
+        <a href="index.html" class="text-2xl font-black">VI<span class="text-neonGreen">GOR</span></a>
+        <div class="flex gap-4 text-sm font-semibold"><a href="index.html">Home</a><a href="about.html">About</a><a href="membership.html" class="text-neonGreen">Plans</a><a href="classes.html">Classes</a><a href="bmi.html">BMI</a><a href="workout-planner.html">Workouts</a><a href="nutrition.html">Diet</a><a href="contact.html">Contact</a></div>
+    </nav>
+    <main class="max-w-7xl mx-auto px-4 py-16">
+        <div class="text-center mb-16"><h2 class="text-4xl font-black mb-2">CHOOSE YOUR CORE CONFIGURATION</h2></div>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-zinc-900 p-8 rounded-3xl border border-white/5 flex flex-col justify-between">
+                <div><h4 class="text-xl font-bold">Tier 01: Core Access</h4><div class="text-4xl font-black my-4">$39/mo</div></div>
+                <button onclick="selectTier('Core Access Plan')" class="w-full bg-white/10 py-3 rounded-xl mt-4 text-sm font-bold">Activate Core Plan</button>
+            </div>
+            <div class="bg-zinc-900 p-8 rounded-3xl border-2 border-[#00FF66] flex flex-col justify-between scale-105">
+                <div><h4 class="text-xl font-bold text-neonGreen">Tier 02: Elite Athlete</h4><div class="text-4xl font-black my-4">$79/mo</div></div>
+                <button onclick="selectTier('Elite Athlete Plan')" class="w-full bg-neonGreen text-black py-3 rounded-xl mt-4 text-sm font-black">Activate Elite Plan</button>
+            </div>
+            <div class="bg-zinc-900 p-8 rounded-3xl border border-white/5 flex flex-col justify-between">
+                <div><h4 class="text-xl font-bold">Tier 03: Apex Protocol</h4><div class="text-4xl font-black my-4">$149/mo</div></div>
+                <button onclick="selectTier('Apex Protocol Plan')" class="w-full bg-white/10 py-3 rounded-xl mt-4 text-sm font-bold">Activate Apex Plan</button>
+            </div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

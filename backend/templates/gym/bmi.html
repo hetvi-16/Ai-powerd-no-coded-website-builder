@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"><title>BMI Biometric Simulator | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] text-white">
+    <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between border-b border-white/5">
+        <a href="index.html" class="text-2xl font-black">VI<span class="text-neonGreen">GOR</span></a>
+        <div class="flex gap-4 text-sm font-semibold"><a href="index.html">Home</a><a href="bmi.html" class="text-neonGreen">BMI</a><a href="workout-planner.html">Workouts</a><a href="nutrition.html">Diet</a></div>
+    </nav>
+    <main class="max-w-4xl mx-auto px-4 py-16">
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl p-8 shadow-2xl grid md:grid-cols-2 gap-8">
+            <form id="bmi-form" onsubmit="calculateBMIState(event)" class="space-y-5">
+                <div><label class="block text-xs font-mono uppercase text-gray-400 mb-2">Height Framework (cm)</label><input type="number" id="bmi-height" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white"></div>
+                <div><label class="block text-xs font-mono uppercase text-gray-400 mb-2">Weight Parameter (kg)</label><input type="number" id="bmi-weight" required class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white"></div>
+                <button type="submit" class="w-full bg-neonGreen text-black font-extrabold py-4 rounded-xl transition">Process Biometric Diagnostics</button>
+            </form>
+            <div id="bmi-result-panel" class="bg-black/40 border border-white/5 rounded-2xl p-6 flex flex-col justify-center text-center items-center opacity-60">
+                <i class="fas fa-heartbeat text-4xl text-gray-500 mb-4" id="bmi-icon"></i>
+                <div class="text-6xl font-black text-white my-3" id="bmi-score">--.-</div>
+                <span class="text-xs font-bold uppercase px-3 py-1 rounded bg-white/5 text-white tracking-widest" id="bmi-status">Awaiting Diagnostic Input</span>
+                <p class="text-xs text-gray-400 mt-4 max-w-xs leading-relaxed" id="bmi-advice">Please input valid parameters into the template fields to calculate tracking recommendations.</p>
+            </div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>

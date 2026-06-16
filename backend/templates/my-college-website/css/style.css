@@ -1,0 +1,163 @@
+/* ==========================================================================
+   NEXUS UNIVERSITY PREMIUM BRAND IDENTITY STYLESHEET
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-color: #1e3a8a;
+    --secondary-color: #3b82f6;
+    --accent-color: #10b981;
+    --dark-color: #0f172a;
+    --light-color: #f8fafc;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --card-bg: #ffffff;
+    --border-color: rgba(15, 23, 42, 0.08);
+    --text-muted: #64748b;
+}
+
+body.dark-theme {
+    --primary-color: #3b82f6;
+    --secondary-color: #60a5fa;
+    --dark-color: #f8fafc;
+    --light-color: #0f172a;
+    --glass-bg: rgba(15, 23, 42, 0.95);
+    --card-bg: #1e293b;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-muted: #94a3b8;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--light-color);
+    color: var(--dark-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+/* Glassmorphic Navigation Bar */
+.custom-nav {
+    backdrop-filter: blur(15px);
+    background: var(--glass-bg);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1050;
+}
+
+.nav-link {
+    color: var(--dark-color) !important;
+    font-weight: 500;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* Premium Interactive Cards */
+.interactive-card {
+    background: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+}
+
+.interactive-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(30, 58, 138, 0.12);
+}
+
+/* Image Enhancements */
+.premium-img {
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+.img-hover-container {
+    overflow: hidden;
+    border-radius: 16px;
+}
+.img-hover-container:hover .premium-img {
+    transform: scale(1.05);
+}
+
+/* Global Page Loader Overlay */
+#global-loader {
+    position: fixed;
+    inset: 0;
+    background: #0f172a;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.4s ease;
+}
+
+/* Admissions Timeline */
+.timeline-container {
+    position: relative;
+    padding-left: 35px;
+    border-left: 3px solid var(--primary-color);
+}
+.timeline-block {
+    position: relative;
+    margin-bottom: 40px;
+}
+.timeline-icon {
+    position: absolute;
+    left: -52px;
+    top: 2px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.3);
+}
+
+/* High-Impact Hero Cover */
+.hero-video-wrapper {
+    position: relative;
+    height: 80vh;
+    overflow: hidden;
+    background: #000;
+}
+.hero-video-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    opacity: 0.6;
+    object-fit: cover;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--light-color);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--primary-color);
+    border-radius: 4px;
+}

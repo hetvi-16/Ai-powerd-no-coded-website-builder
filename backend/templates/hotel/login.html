@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <title>Sign In Profile Portal | Royal Hotels</title>
+  </head>
+  <body class="bg-slate-100 flex items-center justify-center min-h-screen">
+    <div class="bg-white p-6 rounded-xl shadow border max-w-sm w-full">
+      <h3 class="text-center text-xl font-bold mb-4">Account Verification</h3>
+      <form onsubmit="event.preventDefault(); window.location.href='index.html';" class="space-y-3">
+        <div><label class="block text-xs font-bold mb-1">User Identifier String</label><input type="text" class="form-input-royal" required /></div>
+        <div><label class="block text-xs font-bold mb-1">Secret Access Token</label><input type="password" class="form-input-royal" required /></div>
+        <button class="w-full text-white font-bold py-2 rounded text-sm transition" style="background-color:#c49c74;">Initialize User Space</button>
+      </form>
+      <p class="text-center text-xs text-gray-400 mt-4">Missing a profile block? <a href="register.html" class="text-amber-700 underline">Generate one here</a></p>
+    </div>
+  </body>
+</html>

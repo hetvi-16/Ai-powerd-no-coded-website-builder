@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css"><title>Account Sign In | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] flex items-center justify-center min-h-screen text-white">
+    <div class="bg-zinc-900 border border-white/5 rounded-3xl p-8 shadow-2xl max-w-sm w-full">
+        <div class="text-center mb-6"><h3 class="text-xl font-bold">WELCOME TO THE ECOSYSTEM</h3></div>
+        <form onsubmit="handleLoginSystem(event)" class="space-y-4">
+            <div><label class="block text-xs font-mono text-gray-400 mb-1">Email Address</label><input type="email" required id="login-email" class="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-sm text-white"></div>
+            <div><label class="block text-xs font-mono text-gray-400 mb-1">Password Credentials</label><input type="password" required id="login-password" class="w-full bg-black/50 border border-white/10 rounded-xl px-3 py-2 text-sm text-white"></div>
+            <button type="submit" class="w-full bg-neonGreen text-black font-extrabold py-2.5 rounded-xl text-sm">Authorize Session</button>
+        </form>
+        <p class="text-center text-xs text-gray-500 mt-4">Missing profile params? <a href="signup.html" class="text-neonGreen underline">Register Vector</a></p>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

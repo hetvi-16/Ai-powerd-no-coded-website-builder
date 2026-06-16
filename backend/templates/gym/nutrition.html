@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8"><script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css"><title>Nutrition Tracker | VIGOR</title>
+</head>
+<body class="bg-[#0A0A0C] text-white">
+    <nav class="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between border-b border-white/5">
+        <a href="index.html" class="text-2xl font-black">VI<span class="text-neonGreen">GOR</span></a>
+        <div class="flex gap-4 text-sm font-semibold"><a href="index.html">Home</a><a href="bmi.html">BMI</a><a href="workout-planner.html">Workouts</a><a href="nutrition.html" class="text-neonGreen">Diet</a></div>
+    </nav>
+    <main class="max-w-5xl mx-auto px-4 py-16 grid lg:grid-cols-3 gap-8">
+        <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6 space-y-4 h-fit">
+            <h4 class="font-bold border-b border-white/5 pb-2 text-neonBlue">Calorie Diagnostics</h4>
+            <div><label class="block text-xs font-mono text-gray-400 mb-1">Age Input</label><input type="number" id="nut-age" value="25" class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white"></div>
+            <div><label class="block text-xs font-mono text-gray-400 mb-1">Base Mass (kg)</label><input type="number" id="nut-weight" value="70" class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white"></div>
+            <div><label class="block text-xs font-mono text-gray-400 mb-1">Target Path</label><select id="nut-goal" class="w-full bg-black/40 border border-white/10 rounded-lg px-3 py-2 text-white"><option value="deficit">Caloric Deficit</option><option value="surplus">Caloric Surplus</option></select></div>
+            <button onclick="calculateMetabolismState()" class="w-full bg-neonBlue text-black font-black py-2.5 rounded-xl text-sm">Process Substrate Metric</button>
+            <div class="bg-black/50 p-4 rounded-xl border border-white/5 text-center"><span class="text-xs uppercase text-gray-400 tracking-wider">Daily Target</span><div class="text-3xl font-black text-white mt-1" id="target-calories">2,100 kcal</div></div>
+        </div>
+        <div class="lg:col-span-2 space-y-6">
+            <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6">
+                <div class="flex justify-between items-center mb-4"><h4 class="font-bold text-lg"><i class="fas fa-tint text-neonBlue mr-2"></i> Hydration Logger</h4><span class="text-xs font-mono text-neonBlue" id="water-count">0.0 Liters / 3.5L Target</span></div>
+                <div class="w-full bg-white/5 rounded-full h-3 mb-6 overflow-hidden border border-white/5"><div id="water-progress" class="bg-gradient-to-r from-neonBlue to-blue-500 h-full transition-all duration-300" style="width: 0%"></div></div>
+                <div class="flex gap-2"><button onclick="logWaterConsumption(0.25)" class="flex-1 bg-white/5 border border-white/10 rounded-xl py-2.5 text-xs font-mono transition">+250ml Chamber</button><button onclick="logWaterConsumption(0.5)" class="flex-1 bg-white/5 border border-white/10 rounded-xl py-2.5 text-xs font-mono transition">+500ml Flask</button><button onclick="resetWaterConsumption(); window.location.reload();" class="bg-red-500/10 border border-red-500/20 text-red-400 p-2.5 rounded-xl text-xs"><i class="fas fa-undo"></i></button></div>
+            </div>
+            <div class="bg-zinc-900 border border-white/5 rounded-3xl p-6">
+                <h4 class="font-bold mb-4">Suggested Structural Macro Map</h4>
+                <div class="grid sm:grid-cols-3 gap-4 text-center">
+                    <div class="bg-black/40 p-4 rounded-xl"><span class="text-xs font-mono text-gray-500 block">PROTEIN</span><span class="text-xl font-bold text-neonGreen" id="macro-protein">160g</span></div>
+                    <div class="bg-black/40 p-4 rounded-xl"><span class="text-xs font-mono text-gray-500 block">CARBS</span><span class="text-xl font-bold text-amber-400" id="macro-carbs">160g</span></div>
+                    <div class="bg-black/40 p-4 rounded-xl"><span class="text-xs font-mono text-gray-500 block">FATS</span><span class="text-xl font-bold text-neonBlue" id="macro-fats">53g</span></div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
